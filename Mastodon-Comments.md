@@ -1,5 +1,7 @@
-You can add comments populated from mastodon adding this pug file to template/plugins/comments.pug
+You can add comments populated from mastodon adding this pug file to `template/plugins/comments.pug`
 
+### The code
+`comments.pug`
 ```pug
 if comments.id
   h2 Comments
@@ -67,3 +69,33 @@ if comments.id
     .comment .commentText .text { margin-top: 10px; }
     .comment .timestamp, .comment .favs { font-size: 80%; }
 ```
+
+Then just add `include plugins/comments.pug` to your `post.pug` where needed
+
+Finally in your `.md` post files, just add this section to the meta part:
+
+```yaml
+  comments:
+    id: <the ID of your post in mastodon. (must be string)>
+    server: <your mastodon server>
+    user: <your username>
+```
+
+### Example
+`sample-post.md`
+```markdown
+meta:
+  title: Sample title
+  date: 202306191824
+  author: Zero
+  excerpt: This is a simple site without blog, just a landing
+  image: content/images/no-blog.png
+  comments:
+    id: '110684845258893850'
+    server: mstdn.mx
+    user: ZeroDragon
+
+## Sample title
+```
+
+If no comment section or no comments -> id is defined, it doesn't render anything on the post, so you can add them as needed
