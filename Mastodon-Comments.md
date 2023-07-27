@@ -1,6 +1,6 @@
 You can add comments populated from mastodon adding this pug file to `template/plugins/comments.pug`
 
-### The code
+## The plugin
 `comments.pug`
 ```pug
 if comments.id
@@ -70,8 +70,10 @@ if comments.id
     .comment .timestamp, .comment .favs { font-size: 80%; }
 ```
 
-Then just add `include plugins/comments.pug` to your `post.pug` where needed
+## Install in your template
+Then just add `include plugins/comments.pug` to your `template/post.pug` where needed
 
+## Define in your posts
 Finally in your `.md` post files, just add this section to the meta part:
 
 ```yaml
@@ -81,7 +83,7 @@ Finally in your `.md` post files, just add this section to the meta part:
     user: <your username>
 ```
 
-### Example
+## Post example
 `sample-post.md`
 ```markdown
 meta:
